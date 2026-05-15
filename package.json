@@ -1,0 +1,42 @@
+{
+  "name": "koa-standard",
+  "version": "1.0.0",
+  "description": "A clean Koa2 backend template with separated dev/test and production entries.",
+  "main": "src/server.js",
+  "workspaces": [
+    "client"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,web -c cyan,green \"npm run dev:api\" \"npm run dev:web\"",
+    "dev:api": "node --watch src/dev.js",
+    "dev:web": "npm --workspace client run dev",
+    "quick": "node src/dev.js",
+    "build": "npm --workspace client run build",
+    "check": "npm run test:quick && npm run build",
+    "db:sync": "node scripts/db-sync.js",
+    "test:quick": "node scripts/quick-test.js",
+    "start": "node src/server.js"
+  },
+  "keywords": [
+    "koa",
+    "koa2",
+    "backend",
+    "template"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@koa/router": "^15.5.0",
+    "dotenv": "^16.4.5",
+    "koa": "^2.15.3",
+    "koa-bodyparser": "^4.4.1",
+    "koa-send": "^5.0.1",
+    "koa-static": "^5.0.0",
+    "pino": "^9.4.0",
+    "sequelize": "^6.37.5",
+    "sqlite3": "^5.1.7"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}
